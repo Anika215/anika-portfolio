@@ -1,108 +1,114 @@
 @import "tailwindcss";
 
 /* ---------------------------------------------------------------------- */
-/* Design tokens — dark, vibrant, techy                                    */
+/* Design tokens                                                           */
 /*                                                                         */
-/* Deep near-black base with a violet tint, one electric primary, and      */
-/* three supporting accents (cyan / pink / lime). Defined once here and    */
-/* consumed via Tailwind's `@theme` mapping — never hard-coded per         */
-/* component.                                                              */
+/* A calm, warm paper canvas with deep ink type. Saturated color is        */
+/* semantic and rationed — it marks a *kind* of thing (AI, data,           */
+/* experiment, personal), never decorates a whole section. The one         */
+/* inverted surface (--ink) is reserved for The Weekly Signal so the data  */
+/* moment reads as a genuine change in energy.                             */
 /* ---------------------------------------------------------------------- */
 
 :root {
-  /* Surfaces */
-  --background: #08070e;
-  --background-alt: #0e0c18;
-  --surface: #12101f;
-  --surface-raised: #191630;
-  --border: #262244;
-  --border-bright: #3a3466;
+  /* Canvas */
+  --paper: #f6f3ed;
+  --paper-warm: #efeae0;
+  --paper-raised: #fbf9f5;
 
-  /* Text */
-  --foreground: #f4f2ff;
-  --muted: #a29dc4;
-  --muted-dim: #6f6a90;
+  /* Ink (also the inverted surface) */
+  --ink: #17150f;
+  --ink-soft: #221f18;
+  --ink-on-dark: #f6f3ed;
 
-  /* Primary — electric violet */
-  --brand: #8b5cf6;
-  --brand-bright: #a78bfa;
-  --brand-foreground: #0b0913;
-  --brand-soft: #1e1738;
+  /* Type */
+  --fg: #17150f;
+  --fg-muted: #6a6357;
+  --fg-faint: #97907f;
 
-  /* Accents */
-  --accent-cyan: #22d3ee;
-  --accent-cyan-soft: #082f38;
-  --accent-pink: #f472b6;
-  --accent-pink-soft: #3a1228;
-  --accent-lime: #a3e635;
-  --accent-lime-soft: #1d2a0c;
+  /* Rules — hairlines do the structural work that cards used to */
+  --rule: #ddd6c6;
+  --rule-strong: #c6bda8;
+  --rule-dark: #35312a;
 
-  --radius-card: 1.25rem;
+  /* Semantic accents. Each is contrast-safe on --paper down to
+     mono-label size, so they can carry small metadata as well as
+     oversized display type. */
+  --ai: #5b2fd9;
+  --data: #b4460f;
+  --exp: #17663f;
+  --personal: #24509e;
+
+  /* Tints for fills behind accent marks */
+  --ai-tint: #ece6fb;
+  --data-tint: #fae8dc;
+  --exp-tint: #dff0e7;
+  --personal-tint: #e2eaf8;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-background-alt: var(--background-alt);
-  --color-surface: var(--surface);
-  --color-surface-raised: var(--surface-raised);
-  --color-border: var(--border);
-  --color-border-bright: var(--border-bright);
+  --color-paper: var(--paper);
+  --color-paper-warm: var(--paper-warm);
+  --color-paper-raised: var(--paper-raised);
 
-  --color-foreground: var(--foreground);
-  --color-muted: var(--muted);
-  --color-muted-dim: var(--muted-dim);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-on-dark: var(--ink-on-dark);
 
-  --color-brand: var(--brand);
-  --color-brand-bright: var(--brand-bright);
-  --color-brand-foreground: var(--brand-foreground);
-  --color-brand-soft: var(--brand-soft);
+  --color-fg: var(--fg);
+  --color-fg-muted: var(--fg-muted);
+  --color-fg-faint: var(--fg-faint);
 
-  --color-accent-cyan: var(--accent-cyan);
-  --color-accent-cyan-soft: var(--accent-cyan-soft);
-  --color-accent-pink: var(--accent-pink);
-  --color-accent-pink-soft: var(--accent-pink-soft);
-  --color-accent-lime: var(--accent-lime);
-  --color-accent-lime-soft: var(--accent-lime-soft);
+  --color-rule: var(--rule);
+  --color-rule-strong: var(--rule-strong);
+  --color-rule-dark: var(--rule-dark);
 
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-ai: var(--ai);
+  --color-data: var(--data);
+  --color-exp: var(--exp);
+  --color-personal: var(--personal);
 
-  --radius-card: var(--radius-card);
+  --color-ai-tint: var(--ai-tint);
+  --color-data-tint: var(--data-tint);
+  --color-exp-tint: var(--exp-tint);
+  --color-personal-tint: var(--personal-tint);
+
+  /* Three voices: display / reading / data */
+  --font-display: var(--font-instrument-serif);
+  --font-sans: var(--font-instrument-sans);
+  --font-mono: var(--font-jetbrains-mono);
 }
 
 @layer base {
   * {
-    border-color: var(--border);
+    border-color: var(--rule);
   }
 
   html {
     scroll-behavior: smooth;
-    /* Offset anchor jumps so the sticky header doesn't cover section titles. */
-    scroll-padding-top: 5rem;
-    color-scheme: dark;
+    scroll-padding-top: 4.5rem;
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    background-color: var(--background);
-    color: var(--foreground);
+    background-color: var(--paper);
+    color: var(--fg);
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-synthesis-weight: none;
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background: var(--brand);
-    color: var(--brand-foreground);
+    background: var(--ink);
+    color: var(--paper);
   }
 
   :focus-visible {
-    outline: 2px solid var(--brand-bright);
+    outline: 2px solid var(--ai);
     outline-offset: 3px;
-    border-radius: 6px;
-  }
-
-  h1, h2, h3 {
-    letter-spacing: -0.03em;
-    font-weight: 600;
+    border-radius: 2px;
   }
 
   @media (prefers-reduced-motion: reduce) {
@@ -114,6 +120,41 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
     }
+
+    /* Safety net: scroll-revealed content must be visible even if a
+       JS-driven inline opacity/transform is left behind. Without this, a
+       reduced-motion visitor can lose whole sections permanently. */
+    [data-reveal],
+    [data-reveal-bar] {
+      opacity: 1 !important;
+      transform: none !important;
+    }
+  }
+}
+
+@layer components {
+  /* Oversized editorial display type. Instrument Serif is high-contrast
+     and set tight — it carries the personality, so it needs room. */
+  .display {
+    font-family: var(--font-display), ui-serif, Georgia, serif;
+    font-weight: 400;
+    line-height: 0.94;
+    letter-spacing: -0.025em;
+  }
+
+  /* Small mono label — issue numbers, metadata, section markers. */
+  .label {
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* Reading measure for editorial body copy. */
+  .prose-measure {
+    max-width: 58ch;
+    line-height: 1.65;
   }
 }
 
@@ -121,33 +162,26 @@
   .text-balance {
     text-wrap: balance;
   }
-
-  /* Faint technical grid — the base texture for dark sections. */
-  .bg-grid {
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
-    background-size: 44px 44px;
+  .text-pretty {
+    text-wrap: pretty;
   }
 
-  /* Gradient text for the one or two phrases that should pop. */
-  .text-gradient {
-    background: linear-gradient(100deg, var(--brand-bright) 0%, var(--accent-cyan) 55%, var(--accent-pink) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  /* Faint paper tooth — a whisper of texture, not a visible grid. */
+  .paper-tooth {
+    background-image: radial-gradient(var(--rule) 0.5px, transparent 0.5px);
+    background-size: 22px 22px;
   }
 
-  /* 1px gradient border via double-background trick — no pseudo-element needed. */
-  .border-gradient {
-    border: 1px solid transparent;
-    background:
-      linear-gradient(var(--surface), var(--surface)) padding-box,
-      linear-gradient(135deg, var(--brand), var(--accent-cyan), var(--accent-pink)) border-box;
+  /* Link that underlines from a hairline on hover, editorial-style. */
+  .link-rule {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-size: 0% 1px;
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    transition: background-size 0.35s cubic-bezier(0.4, 0, 0.2, 1);
   }
-
-  .glow-brand {
-    box-shadow: 0 0 0 1px color-mix(in srgb, var(--brand) 40%, transparent),
-                0 8px 40px -8px color-mix(in srgb, var(--brand) 55%, transparent);
+  .link-rule:hover,
+  .link-rule:focus-visible {
+    background-size: 100% 1px;
   }
 }

@@ -2,13 +2,10 @@
 
 import { useState, useEffect, useId, useSyncExternalStore } from "react";
 import { createPortal } from "react-dom";
-import { Menu, X } from "lucide-react";
 import { siteConfig } from "@/site.config";
-import { SocialLinks } from "./social-links";
 
-// Portal target (document.body) isn't available during SSR — this reports
-// `false` on the server and the first client render, then `true` once
-// hydrated, without the extra render pass a `useEffect` mount flag costs.
+// Portal target isn't available during SSR — reports false on the server and
+// first client render, true once hydrated, with no extra render pass.
 const noopSubscribe = () => () => {};
 function useHasMounted() {
   return useSyncExternalStore(
@@ -23,7 +20,6 @@ export function MobileNav() {
   const mounted = useHasMounted();
   const panelId = useId();
 
-  // Close on Escape, and lock body scroll while the panel is open.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -40,27 +36,31 @@ export function MobileNav() {
   const panel = (
     <div
       id={panelId}
-      className="fixed inset-x-0 bottom-0 top-16 z-50 overflow-y-auto bg-background px-6 py-10"
+      className="fixed inset-x-0 bottom-0 top-14 z-50 overflow-y-auto bg-paper px-6 pb-10 pt-8"
     >
-      <div className="pointer-events-none absolute inset-0 bg-grid" aria-hidden="true" />
-      <nav aria-label="Mobile primary" className="relative">
-        <ul className="flex flex-col gap-2">
-          {siteConfig.nav.map((item) => (
+      <nav aria-label="Mobile primary">
+        <ul>
+          {siteConfig.nav.map((item, i) => (
             <li key={item.href}>
               <a
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-3 text-3xl font-semibold tracking-tight text-foreground transition-colors hover:bg-surface"
+                className="flex items-baseline gap-5 border-b border-rule py-5"
               >
-                {item.label}
+                <span className="label text-fg-faint">{String(i + 1).padStart(2, "0")}</span>
+                <span className="display text-[2.25rem] leading-none">{item.label}</span>
               </a>
             </li>
           ))}
         </ul>
       </nav>
-      <div className="relative mt-10 border-t border-border pt-8">
-        <SocialLinks />
-      </div>
+      <a
+        href={siteConfig.social.email}
+        onClick={() => setOpen(false)}
+        className="mt-10 block font-mono text-sm text-fg-muted"
+      >
+        {siteConfig.email}
+      </a>
     </div>
   );
 
@@ -71,15 +71,13 @@ export function MobileNav() {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={panelId}
-        aria-label={open ? "Close menu" : "Open menu"}
-        className="flex size-10 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface"
+        className="label -mr-2 px-2 py-2 text-fg"
       >
-        {open ? <X className="size-5" aria-hidden="true" /> : <Menu className="size-5" aria-hidden="true" />}
+        {open ? "Close" : "Menu"}
       </button>
 
-      {/* Portaled to body: the header uses backdrop-blur, which creates a CSS
-          containing block that would otherwise trap this fixed panel inside
-          the header's own 64px-tall box instead of the viewport. */}
+      {/* Portaled to body so the full-screen panel escapes the header's
+          stacking context (z-40) and layers above the rest of the page. */}
       {open && mounted && createPortal(panel, document.body)}
     </div>
   );

@@ -1,61 +1,82 @@
-import { siteConfig, ACCENTS, type AccentKey } from "@/site.config";
-import { SectionHeading } from "@/components/ui/section-heading";
+import { siteConfig } from "@/site.config";
+import { SectionMarker } from "@/components/ui/section-marker";
 import { Reveal } from "@/components/ui/motion-safe";
 
 export function About() {
+  const { about } = siteConfig;
+
   return (
-    <section id="about" className="scroll-mt-20 border-t border-border">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <SectionHeading
-          eyebrow="About"
-          title={
-            <>
-              Product manager with an{" "}
-              <span className="text-gradient">engineer&rsquo;s instincts</span>
-            </>
-          }
-          description="I started as an engineer building ML pipelines, moved into product, and never stopped caring about how the thing actually works. That combination is where I do my best work: close enough to the system to make real tradeoffs, far enough back to keep the user in frame."
-        />
+    <section id="about" className="scroll-mt-20 border-b border-rule bg-paper-warm">
+      <div className="mx-auto max-w-[1240px] px-6 py-20 sm:px-10 sm:py-28">
+        <SectionMarker index="05" title="About" accent="personal" />
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2">
-          {siteConfig.focusAreas.map((area, i) => {
-            const accent = ACCENTS[area.accent as AccentKey];
-            return (
-              <Reveal key={area.title} delay={i * 0.07}>
-                <div className="group relative h-full overflow-hidden rounded-[var(--radius-card)] border border-border bg-surface p-7 transition-colors hover:border-border-bright">
-                  {/* Accent wash that warms on hover */}
-                  <div
-                    aria-hidden="true"
-                    className="pointer-events-none absolute -right-16 -top-16 size-40 rounded-full opacity-20 blur-3xl transition-opacity group-hover:opacity-40"
-                    style={{ background: accent.color }}
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="block h-1 w-10 rounded-full"
-                    style={{ background: accent.color }}
-                  />
-                  <h3 className="relative mt-5 text-lg font-semibold text-foreground">{area.title}</h3>
-                  <p className="relative mt-3 text-sm leading-relaxed text-muted">{area.body}</p>
-                </div>
-              </Reveal>
-            );
-          })}
-        </div>
+        <div className="mt-12 grid gap-x-16 gap-y-14 lg:grid-cols-[1.15fr_1fr]">
+          <Reveal>
+            <div>
+              <p className="display text-[1.875rem] leading-[1.2] sm:text-[2.375rem]">{about.lead}</p>
+              <p className="prose-measure mt-7 text-[0.9375rem] text-fg-muted">{about.body}</p>
 
-        {/* Education */}
-        <div className="mt-14 grid gap-4 sm:grid-cols-2">
-          {siteConfig.education.map((edu) => (
-            <div
-              key={edu.school}
-              className="flex items-baseline justify-between gap-4 rounded-2xl border border-border bg-background-alt px-6 py-5"
-            >
-              <div>
-                <p className="font-semibold text-foreground">{edu.school}</p>
-                <p className="mt-1 text-sm text-muted">{edu.detail}</p>
+              {/* Credentials as a compact editorial line — not a skills grid */}
+              <div className="mt-12 border-t border-rule pt-7">
+                <p className="label text-fg-faint">Previously</p>
+                <ul className="mt-4 space-y-2.5">
+                  {siteConfig.experience.map((job) => (
+                    <li key={job.company} className="flex items-baseline gap-4 text-[0.9375rem]">
+                      <span className="font-medium text-fg">{job.company}</span>
+                      <span className="hidden flex-1 border-b border-dotted border-rule-strong sm:block" />
+                      <span className="text-fg-muted">{job.role}</span>
+                      <span className="label shrink-0 text-fg-faint">{job.period}</span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <span className="shrink-0 font-mono text-xs text-muted-dim">{edu.year}</span>
+
+              <div className="mt-8 border-t border-rule pt-7">
+                <p className="label text-fg-faint">Studied</p>
+                <ul className="mt-4 space-y-2.5">
+                  {siteConfig.education.map((e) => (
+                    <li key={e.school} className="flex items-baseline gap-4 text-[0.9375rem]">
+                      <span className="font-medium text-fg">{e.school}</span>
+                      <span className="hidden flex-1 border-b border-dotted border-rule-strong sm:block" />
+                      <span className="text-fg-muted">{e.detail}</span>
+                      <span className="label shrink-0 text-fg-faint">{e.year}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             </div>
-          ))}
+          </Reveal>
+
+          <Reveal delay={0.08}>
+            <div className="lg:pt-2">
+              <p className="label" style={{ color: "var(--color-personal)" }}>
+                Currently exploring
+              </p>
+              <ul className="mt-5">
+                {about.exploring.map((item) => (
+                  <li
+                    key={item}
+                    className="border-b border-rule py-3.5 text-[0.9375rem] leading-relaxed text-fg-muted"
+                  >
+                    {item}
+                  </li>
+                ))}
+              </ul>
+
+              {/* Playful metadata — the desk, not the résumé */}
+              <div className="mt-12">
+                <p className="label text-fg-faint">At the moment</p>
+                <dl className="mt-5 space-y-3">
+                  {about.nowPlaying.map((row) => (
+                    <div key={row.k} className="flex items-baseline gap-4">
+                      <dt className="label w-24 shrink-0 text-fg-faint">{row.k}</dt>
+                      <dd className="font-mono text-[0.8125rem] text-fg-muted">{row.v}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </div>
     </section>

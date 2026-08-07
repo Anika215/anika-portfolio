@@ -1,37 +1,54 @@
-# Anika Yadav — Portfolio
+# Anika Yadav — Notebook
 
-A single-page personal site: dark, vibrant, techy. Built with Next.js 16 (App Router),
-TypeScript, Tailwind CSS v4, and Framer Motion.
+> An interactive notebook of things I build, investigate, and learn.
 
-## The one file you'll edit
+A single-page editorial portfolio. Warm paper canvas, oversized display type, and colour used
+semantically rather than decoratively. Next.js 16 (App Router), TypeScript, Tailwind v4, Framer Motion.
 
-**`site.config.ts`** holds essentially all the content — bio, links, stats, focus areas,
-experience, education, skills, and the three project slots. You can update the whole site
-from that one file without touching a component.
+## Editing content
 
-## Two things to add
+**`site.config.ts` is the whole site.** Every section reads from it — hero copy, projects, lab
+experiments, the Signal issue and its chart data, principles, about, contact. Copy marked
+`WORKING COPY` is written to be structurally correct and believable; replace the words, keep the shape.
 
-**Your photo**
+| I want to change… | Edit |
+| --- | --- |
+| The headline / intro | `hero` |
+| The three projects | `projects[]` — `problem`, `built`, `contribution`, `outcome` |
+| Lab experiments | `lab.experiments[]` — set `span: "wide"` to make one take two columns |
+| The Signal issue + chart | `signal.latest` — `chart.bars` drives the visualization directly |
+| Principles | `principles[]` |
+| Photo / resume | `photoAvailable`, `resumeAvailable` |
 
-1. Save a square-cropped photo to `public/anika.jpg`
-2. In `site.config.ts`, set `photoAvailable: true`
+## Design system
 
-Until then, a styled monogram placeholder renders in the frame so the layout still looks intentional.
+Tokens live once in `app/globals.css` under `:root`, mapped through Tailwind's `@theme`.
 
-**Your resume**
+- **Canvas** — warm paper (`--paper`), deep ink type. One inverted surface (`--ink`) is reserved for
+  The Weekly Signal so the data moment reads as a real change in energy. Don't invert other sections.
+- **Semantic accents** — `--ai` violet, `--data` rust, `--exp` green, `--personal` blue. Colour marks a
+  *kind* of thing; it never decorates a whole section. All four are contrast-safe on paper down to
+  mono-label size. Consumed via the `DISCIPLINE` map in `site.config.ts`.
+- **Three type voices** — Instrument Serif (`.display`, oversized, italic for emphasis), Instrument
+  Sans (reading), JetBrains Mono (`.label` — issue numbers, metadata, status).
+- **Composition over components** — sections are art-directed individually. Hairlines and whitespace do
+  the structural work that rounded cards used to. Resist adding a generic `<Card>`.
 
-1. Save the PDF to `public/resume.pdf`
-2. In `site.config.ts`, set `resumeAvailable: true`
+## Motion
 
-This reveals the resume button in the hero, the contact section, and the header icons. While
-it's `false`, those links stay hidden rather than pointing at a 404.
+Deliberately few interactions, all reduced-motion safe:
 
-## The three project slots
+- The scribble under "messy" resolves into a clean rule on load, re-tangles on hover
+  (`components/ui/scribble-underline.tsx`) — the site's signature moment
+- Project figures animate on row hover (`components/ui/project-figure.tsx`)
+- Signal chart bars draw in on scroll
+- "Surprise me" picks a random experiment, scrolls and highlights it
+- A footnote in the footer cycles through asides
 
-In `site.config.ts`, the `projects` array has three entries with placeholder copy. For each one,
-replace `title`, `kicker`, `summary`, and `tags`. Add `liveUrl` and/or `repoUrl` and the card
-automatically swaps "Details coming soon" for real links. Each slot has its own accent color
-(`brand`, `cyan`, `pink`, `lime`).
+**Reduced-motion invariant:** `Reveal` must always render the same component type. Swapping
+`motion.article` for a plain `article` makes React reuse the DOM node and strand Framer's inline
+`opacity: 0`, which permanently hides content. The `[data-reveal]` rule in `globals.css` is a
+`!important` safety net for the same failure. Both are load-bearing — see `components/ui/motion-safe.tsx`.
 
 ## Local development
 
@@ -42,36 +59,17 @@ npm run build   # production build
 npm run lint    # ESLint
 ```
 
-## Page structure
-
-One route (`/`), six sections: Hero → About → Experience → Projects → Skills → Contact.
-Nav links are in-page anchors. Sections live in `components/home/`.
-
-## Design system
-
-All tokens are defined once in `app/globals.css` under `:root` and mapped through Tailwind's
-`@theme`. Deep near-black base, electric violet primary, plus cyan / pink / lime accents.
-Utilities worth knowing: `.text-gradient`, `.bg-grid`, `.glow-brand`, `.border-gradient`.
-
-To re-theme the whole site, change the CSS variables at the top of `globals.css` — nothing is
-hard-coded per component.
-
 ## Deploying to Vercel
 
-1. Push to GitHub, then import the repo at vercel.com — the Next.js preset is auto-detected.
-2. No environment variables needed.
-3. After the first deploy, set `siteConfig.seo.siteUrl` to your real URL and redeploy so the
-   sitemap, canonical URL, and Open Graph tags are correct.
-4. For analytics, enable **Analytics** in the Vercel project settings — `@vercel/analytics` is
-   already wired into the layout and starts reporting with no code change.
+Push to GitHub, import at vercel.com (Next.js preset auto-detected), deploy. No env vars needed.
+After the first deploy, set `siteConfig.seo.siteUrl` to the real URL and redeploy so the sitemap,
+canonical URL, and OG tags are correct. Enable **Analytics** in project settings —
+`@vercel/analytics` is already wired in.
 
-**Custom domain:** Vercel project → Settings → Domains → add your domain and follow the DNS
-instructions. Then update `siteConfig.seo.siteUrl` again and redeploy.
+## Not yet built
 
-## Notes
-
-- Your phone number is deliberately not on the site — email, LinkedIn, and GitHub are the
-  contact paths. Add it to `site.config.ts` if you'd rather have it public.
-- The LinkedIn URL in `site.config.ts` is a placeholder; swap in your real profile link.
-- Accessibility: semantic landmarks, skip link, visible focus rings, keyboard-navigable mobile
-  menu (Escape closes), and all motion respects `prefers-reduced-motion`.
+- **Detail pages.** Lab experiments and Signal issues are homepage sections only; there is no
+  `/lab/[slug]` or `/weekly/[slug]` routing. Adding "beautifully designed data journalism" report
+  pages means reintroducing a content layer (MDX + frontmatter validation).
+- **Ask my portfolio.** Scoped on the homepage as EXP 04, not implemented.
+- **Project links.** `projects[].href` is empty; the rows aren't clickable yet.

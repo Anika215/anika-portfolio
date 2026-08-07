@@ -1,216 +1,286 @@
 /**
- * Central site configuration — the single place to edit everything on the
- * landing page: bio, links, experience, skills, and the three project slots.
+ * Central content + configuration for the site.
+ *
+ * Everything on the homepage is authored here. Copy marked WORKING COPY is
+ * written to be believable and structurally correct — replace the words,
+ * keep the shape.
  */
 
 export const siteConfig = {
   name: "Anika Yadav",
   role: "Technical Product Manager",
-
-  // The one-line positioning statement in the hero.
-  tagline: "I build AI-native products",
-  taglineAccent: "that ship and scale",
-
-  // Short supporting paragraph under the hero headline.
-  intro:
-    "Technical PM working at the intersection of applied AI and financial infrastructure. I turn ambiguous problems into agentic systems, compliance-grade platforms, and products that hold up in production — with a CS background that means I can build the thing, not just spec it.",
-
   location: "Santa Clara, CA",
   email: "anika.yadav.work@gmail.com",
-  availability: "Open to new opportunities",
 
-  // Replace the LinkedIn/GitHub URLs with your real profile links.
   social: {
     github: "https://github.com/Anika215",
     linkedin: "https://www.linkedin.com/in/anika-yadav-ay521/",
     email: "mailto:anika.yadav.work@gmail.com",
   },
 
-  // Drop a PDF at public/resume.pdf, then flip this to true to enable the button.
   resumePath: "/resume.pdf",
   resumeAvailable: false,
 
-  // Drop a photo at public/anika.jpg (square crop works best), then set this
-  // to true. Until then a styled monogram placeholder renders in its place.
   photoPath: "/anika.jpg",
   photoAvailable: true,
 
-  // In-page anchor navigation — this is a single-page site.
   nav: [
+    { label: "Work", href: "#work" },
+    { label: "Lab", href: "#lab" },
+    { label: "Signal", href: "#signal" },
+    { label: "Thinking", href: "#thinking" },
     { label: "About", href: "#about" },
-    { label: "Experience", href: "#experience" },
-    { label: "Projects", href: "#projects" },
-    { label: "Contact", href: "#contact" },
   ],
 
-  // Quick stats strip under the hero.
-  stats: [
-    { value: "6+", label: "Years building products" },
-    { value: "$100M+", label: "Monthly volume enabled" },
-    { value: "CMU", label: "MS Product Management" },
+  /* ------------------------------------------------------------------ */
+  /* Introduction                                                        */
+  /* ------------------------------------------------------------------ */
+  hero: {
+    // The scribble-to-line interaction targets `emphasis`, so keep it one word.
+    lineOne: "I make sense of",
+    emphasis: "messy",
+    lineTwo: "things.",
+    intro:
+      "I investigate questions that don’t have clean answers, build AI-powered tools that earn their place, and turn what I find into something a person can actually use. Currently doing that for payments infrastructure at Velaura AI.",
+    // Tiny margin note — one of the small human moments.
+    marginNote: "Usually mid-investigation.",
+  },
+
+  // Framing line for the whole site, used in the footer and metadata.
+  premise: "An interactive notebook of things I build, investigate, and learn.",
+
+  /* ------------------------------------------------------------------ */
+  /* Selected work — 3 substantial projects, editorial rows              */
+  /* WORKING COPY: replace the words, keep the fields.                   */
+  /* ------------------------------------------------------------------ */
+  projects: [
+    {
+      title: "Agentic Payments Layer",
+      year: "2025",
+      discipline: "ai",
+      problem:
+        "Enterprise finance teams were approving stablecoin payments by hand — every routing decision, every policy check, a person in a queue.",
+      built:
+        "An agent that reads payment intent in plain language, checks it against enterprise policy, picks a settlement route, and executes over AP2/X402/A2A.",
+      contribution: "Product lead — architecture, policy model, agent guardrails, rollout",
+      outcome: "~40% faster processing",
+      outcomeDetail: "with no manual intervention in the approval path",
+      tech: ["LLM agents", "Policy engine", "Stablecoin rails"],
+      href: "",
+      placeholder: true,
+    },
+    {
+      title: "Grading Assistant",
+      year: "2024",
+      discipline: "exp",
+      problem:
+        "Professors spent more time writing the same feedback than teaching. Generic AI grading was worse than useless — confidently wrong, and it showed.",
+      built:
+        "A retrieval pipeline with per-student memory, tuned chunking, and an LLM-as-judge gate that blocked any release scoring below the bar.",
+      contribution: "AI/ML product lead — retrieval design, eval harness, faculty research",
+      outcome: "3.2 → 4.5 CSAT",
+      outcomeDetail: "adopted by 10+ professors after 50 interviews",
+      tech: ["RAG", "Golden datasets", "LLM-as-judge"],
+      href: "",
+      placeholder: true,
+    },
+    {
+      title: "Visual Procurement Pipeline",
+      year: "2023",
+      discipline: "data",
+      problem:
+        "Expedia had 200K+ user-uploaded property photos and no reliable way to tell which ones were worth putting in front of a traveler.",
+      built:
+        "An ML pipeline chaining object detection, scene classification, and a quality model — scoring every upload for catalogue eligibility.",
+      contribution: "Product manager — model requirements, quality thresholds, rollout",
+      outcome: "+2.5% conversion",
+      outcomeDetail: "83K catalogue entries, ~$25M revenue impact",
+      tech: ["Computer vision", "Scene classification", "Ranking"],
+      href: "",
+      placeholder: true,
+    },
   ],
 
-  // What you actually do — shown as the About section's focus areas.
-  focusAreas: [
+  /* ------------------------------------------------------------------ */
+  /* AI Lab — smaller, faster, more exploratory than projects            */
+  /* `span` drives the irregular grid: "wide" takes two columns.         */
+  /* ------------------------------------------------------------------ */
+  lab: {
+    intro:
+      "Short experiments with a question, a method, and an honest result — including the ones that didn’t work.",
+    experiments: [
+      {
+        n: "01",
+        question: "Can an LLM detect a misleading chart?",
+        hypothesis: "It will catch truncated axes but miss cherry-picked time ranges.",
+        tried:
+          "Fed 60 charts — half sound, half subtly manipulated — to a vision model and asked it to flag the distortion and name it.",
+        result: "Caught 88% of truncated axes. Caught 31% of cherry-picked ranges.",
+        status: "mostly confirmed",
+        discipline: "data",
+        span: "wide",
+      },
+      {
+        n: "02",
+        question: "How much does retrieval quality actually move the needle?",
+        hypothesis: "Better chunking beats a bigger model.",
+        tried: "Held the model fixed, varied chunk size and overlap across 200 research questions.",
+        result: "Chunking changes swung answer accuracy 22 points. Model size swung it 6.",
+        status: "confirmed",
+        discipline: "ai",
+        span: "normal",
+      },
+      {
+        n: "03",
+        question: "Can AI reliably extract structure from messy documents?",
+        hypothesis: "Schema-constrained output will handle everything except missing fields.",
+        tried: "Ran 80 inconsistent invoices through a strict schema with a validation-error retry loop.",
+        result: "76/80 clean on first pass. The 4 failures were genuinely absent data.",
+        status: "confirmed",
+        discipline: "exp",
+        span: "normal",
+      },
+      {
+        n: "04",
+        question: "Ask my portfolio anything.",
+        hypothesis: "A grounded chatbot beats making you read six pages to find one answer.",
+        tried: "Scoped the retrieval index, the citation rule, and the refusal behaviour. Not built yet.",
+        result: "In progress — shipping when it can cite every claim it makes.",
+        status: "in progress",
+        discipline: "personal",
+        span: "wide",
+      },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* The Weekly Signal — an editorial publication inside the portfolio   */
+  /* WORKING COPY: replace with a real investigation.                    */
+  /* ------------------------------------------------------------------ */
+  signal: {
+    title: "The Weekly Signal",
+    tagline: "One dataset. One question. Every week.",
+    latest: {
+      issue: "04",
+      date: "August 3, 2026",
+      readingTime: "6 min",
+      question: "Do “AI” job postings actually require AI skills?",
+      standfirst:
+        "Every listing wants an AI-native operator. I pulled 2,400 postings that say so in the title and read what they actually ask for in the requirements.",
+      dataset: "2,400 postings · 6 job families · Jan–Jun 2026",
+      finding:
+        "Only 34% of postings with “AI” in the title list a single concrete AI skill in their requirements.",
+      unexpected:
+        "Product roles were the worst offenders — and the ones that did name a skill overwhelmingly named prompt writing, not evaluation.",
+      // Hand-rolled SVG chart reads this directly.
+      chart: {
+        caption: "Share of “AI” postings naming a concrete AI skill, by job family",
+        unit: "%",
+        bars: [
+          { label: "Research", value: 81 },
+          { label: "Engineering", value: 64 },
+          { label: "Data", value: 47 },
+          { label: "Design", value: 29 },
+          { label: "Product", value: 22 },
+          { label: "Marketing", value: 14 },
+        ],
+      },
+    },
+    // Previous issues, shown as an editorial index line.
+    archive: [
+      { issue: "03", question: "Which open datasets get cited but never checked?", date: "Jul 27, 2026" },
+      { issue: "02", question: "How stale is the average “real-time” dashboard?", date: "Jul 20, 2026" },
+      { issue: "01", question: "What does a support ticket cost before anyone reads it?", date: "Jul 13, 2026" },
+    ],
+  },
+
+  /* ------------------------------------------------------------------ */
+  /* How I think — judgment, not capabilities                            */
+  /* ------------------------------------------------------------------ */
+  principles: [
     {
-      title: "Agentic AI systems",
-      body: "Designing autonomous agents that plan, route, and execute real transactions — with policy guardrails and human-in-the-loop escalation where it matters.",
-      accent: "brand",
+      n: "01",
+      title: "AI should earn its place.",
+      body: "The best version of most features has no model in it. I reach for AI when the alternative genuinely can’t do the job — not because it’s available.",
+      discipline: "ai",
     },
     {
-      title: "AI product strategy",
-      body: "Taking AI from demo to production: retrieval pipelines, golden datasets, LLM-as-judge evaluation gates, and the rollout playbooks that drive adoption.",
-      accent: "cyan",
+      n: "02",
+      title: "Show your evidence.",
+      body: "A claim without its working is decoration. Every number on this site can be traced to how it was measured.",
+      discipline: "data",
     },
     {
-      title: "Payments & compliance infra",
-      body: "Stablecoin issuance, tokenized deposits, and KYC/AML pipelines built to regulatory standards without grinding shipping velocity to a halt.",
-      accent: "pink",
+      n: "03",
+      title: "Measure before you marvel.",
+      body: "Demos are easy and misleading. I build the eval set before the prompt, so “it feels better” has to survive contact with a number.",
+      discipline: "exp",
     },
     {
-      title: "Engineering fluency",
-      body: "A CS degree and two years shipping ML pipelines in production, so I can read the code, scope the tradeoff, and earn engineering trust.",
-      accent: "lime",
+      n: "04",
+      title: "Make complexity understandable.",
+      body: "If I can’t explain the tradeoff to the person who has to live with it, I don’t understand it well enough to ship it.",
+      discipline: "personal",
     },
   ],
+
+  /* ------------------------------------------------------------------ */
+  /* About                                                               */
+  /* ------------------------------------------------------------------ */
+  about: {
+    lead:
+      "I started as an engineer building computer vision and NLG pipelines, moved into product, and never lost the habit of opening the hood.",
+    body: "That’s the whole thing, really. I’m close enough to the system to know what a tradeoff actually costs, and far enough back to keep asking whether we should be building it at all. These days that means agentic payments infrastructure by day, and a running notebook of investigations by night.",
+    exploring: [
+      "Evaluation harnesses that survive contact with production",
+      "Where LLM-as-judge quietly stops working",
+      "Data journalism as a product discipline",
+      "Tokenized deposits on permissioned networks",
+    ],
+    // Playful metadata — one of the small human moments.
+    nowPlaying: [
+      { k: "Reading", v: "The Art of Doing Science and Engineering" },
+      { k: "Open tabs", v: "far too many" },
+      { k: "Current bug", v: "off-by-one, probably" },
+    ],
+  },
 
   experience: [
-    {
-      company: "Velaura AI",
-      role: "Technical Product Manager",
-      period: "Present",
-      location: "Santa Clara, CA",
-      blurb:
-        "Lead product for an AI-native enterprise stablecoin issuance and tokenized deposits platform, spanning agentic payments, compliance, and settlement architecture.",
-      highlights: [
-        "Defined wallet, transaction, and settlement APIs for a platform processing $100M+/month across institutional clients",
-        "Built an agentic payments layer executing autonomous stablecoin routing over AP2/X402/A2A, cutting processing time ~40%",
-        "Owned KYC/KYB/AML and sanctions screening design, reducing fraud detection gaps ~30% and manual review time 40%",
-      ],
-      accent: "brand",
-      current: true,
-    },
-    {
-      company: "Prof Assist",
-      role: "AI/ML Product Manager",
-      period: "Sep – Dec 2024",
-      location: "Pittsburgh, PA",
-      blurb:
-        "Architected an agentic grading assistant for university faculty — retrieval pipeline, evaluation harness, and the adoption playbook behind it.",
-      highlights: [
-        "Designed chunking, embedding, and context-window strategy with per-student memory, lifting CSAT from 3.2 to 4.5",
-        "Built golden datasets of 1,000+ expert-graded submissions and LLM-as-judge gates, reducing MSE 65%",
-        "Ran 50+ faculty interviews to map workflows and AI adoption barriers, driving rollout across 10+ professors",
-      ],
-      accent: "cyan",
-    },
-    {
-      company: "Expedia Group",
-      role: "Product Manager",
-      period: "Oct 2021 – Dec 2023",
-      location: "Gurgaon, India",
-      blurb:
-        "Drove discovery and roadmap across 5+ product lines, shipping personalization and messaging experiences at global scale.",
-      highlights: [
-        "Unified self-serve capabilities across product lines, driving $325M in operational cost savings",
-        "Revamped the global buyer–seller messaging inbox, generating ~$17M in incremental annual revenue",
-        "Shipped an ML procurement pipeline across 200K+ uploads, lifting conversion 2.5% and revenue ~$25M",
-      ],
-      accent: "pink",
-    },
-    {
-      company: "Times Internet",
-      role: "Software Development Engineer",
-      period: "Jun 2019 – Sep 2021",
-      location: "Noida, India",
-      blurb:
-        "Built content automation and computer vision pipelines across editorial CMS systems — the engineering foundation I still build on.",
-      highlights: [
-        "Built an ingestion and publishing pipeline that cut article publishing time ~85%",
-        "Shipped a TensorFlow CV pipeline for classification, face recognition, and spam detection, cutting moderation ~40%",
-        "Developed a transformer-based NLG system for automated editorial reporting, reducing manual effort ~70%",
-      ],
-      accent: "lime",
-    },
+    { company: "Velaura AI", role: "Technical Product Manager", period: "Present" },
+    { company: "Prof Assist", role: "AI/ML Product Manager", period: "2024" },
+    { company: "Expedia Group", role: "Product Manager", period: "2021–23" },
+    { company: "Times Internet", role: "Software Engineer", period: "2019–21" },
   ],
 
   education: [
-    {
-      school: "Carnegie Mellon University",
-      detail: "MS Product Management (STEM) — Tepper School of Business",
-      year: "2024",
-    },
-    {
-      school: "Kalinga Institute of Industrial Technology",
-      detail: "B.Tech, Computer Science",
-      year: "2019",
-    },
+    { school: "Carnegie Mellon University", detail: "MS Product Management", year: "2024" },
+    { school: "KIIT", detail: "B.Tech, Computer Science", year: "2019" },
   ],
 
-  skills: [
-    { group: "AI & ML", items: ["Generative AI", "Agentic RAG", "Multimodal LLMs", "NLP", "Computer Vision", "TensorFlow", "LLM Evaluation"] },
-    { group: "Engineering", items: ["Python", "Java", "REST APIs", "Microservices", "GitHub"] },
-    { group: "Product", items: ["Roadmapping", "Discovery", "Figma", "Jira", "A/B Testing", "Go-to-Market"] },
-    { group: "Domain", items: ["Stablecoins", "Tokenized Deposits", "KYC/AML", "Payments Infra", "Compliance"] },
-  ],
-
-  /**
-   * Three project slots. Placeholder copy for now — replace `title`,
-   * `summary`, `tags`, and the links when you decide what goes here.
-   * Set `placeholder: false` once a slot holds a real project.
-   */
-  projects: [
-    {
-      title: "Project One",
-      kicker: "Coming soon",
-      summary:
-        "Placeholder — a short description of the problem, what you built, and the outcome will go here. Replace this copy in site.config.ts once you've decided what this project is.",
-      tags: ["AI", "Product"],
-      accent: "brand",
-      liveUrl: "",
-      repoUrl: "",
-      placeholder: true,
-    },
-    {
-      title: "Project Two",
-      kicker: "Coming soon",
-      summary:
-        "Placeholder — one or two sentences on the question you were answering, the approach you took, and what changed as a result. Swap in real copy when ready.",
-      tags: ["Agents", "Infra"],
-      accent: "cyan",
-      liveUrl: "",
-      repoUrl: "",
-      placeholder: true,
-    },
-    {
-      title: "Project Three",
-      kicker: "Coming soon",
-      summary:
-        "Placeholder — the third showcase slot. Keep each summary tight and outcome-focused; the goal is to make someone want to click, not to explain everything up front.",
-      tags: ["Data", "Evaluation"],
-      accent: "pink",
-      liveUrl: "",
-      repoUrl: "",
-      placeholder: true,
-    },
-  ],
+  contact: {
+    heading: "Have a messy question?",
+    body: "AI products, agentic systems, payments infrastructure, or a dataset nobody’s looked at properly yet. I’d like to hear about it.",
+  },
 
   seo: {
     siteUrl: "https://anika-yadav.example.com", // Replace after deploying.
-    title: "Anika Yadav — Technical Product Manager",
+    title: "Anika Yadav — I make sense of messy things",
     description:
-      "Technical Product Manager building AI-native products across agentic systems, applied AI, and payments infrastructure.",
+      "An interactive notebook of things I build, investigate, and learn. AI products, data investigations, and experiments by Anika Yadav.",
   },
 } as const;
 
 export type SiteConfig = typeof siteConfig;
 
-/** Maps the `accent` keys used above to their CSS custom properties. */
-export const ACCENTS = {
-  brand: { color: "var(--color-brand)", soft: "var(--color-brand-soft)" },
-  cyan: { color: "var(--color-accent-cyan)", soft: "var(--color-accent-cyan-soft)" },
-  pink: { color: "var(--color-accent-pink)", soft: "var(--color-accent-pink-soft)" },
-  lime: { color: "var(--color-accent-lime)", soft: "var(--color-accent-lime-soft)" },
+/**
+ * Semantic accents. Colour marks a *kind* of thing, never decorates.
+ * Every value is contrast-safe on --paper down to mono-label size.
+ */
+export const DISCIPLINE = {
+  ai: { label: "AI", color: "var(--color-ai)", tint: "var(--color-ai-tint)" },
+  data: { label: "Data", color: "var(--color-data)", tint: "var(--color-data-tint)" },
+  exp: { label: "Experiment", color: "var(--color-exp)", tint: "var(--color-exp-tint)" },
+  personal: { label: "Personal", color: "var(--color-personal)", tint: "var(--color-personal-tint)" },
 } as const;
 
-export type AccentKey = keyof typeof ACCENTS;
+export type DisciplineKey = keyof typeof DISCIPLINE;

@@ -1,29 +1,28 @@
 import { siteConfig } from "@/site.config";
-import { SocialLinks } from "./social-links";
+import { FooterNote } from "./footer-note";
 
 export function Footer() {
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-6xl flex-col gap-6 px-5 py-10 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-        <div>
-          <p className="font-semibold tracking-tight text-foreground">{siteConfig.name}</p>
-          <p className="mt-1 text-sm text-muted-dim">
-            {siteConfig.role} · {siteConfig.location}
-          </p>
+    <footer className="border-t border-rule bg-paper-warm">
+      <div className="mx-auto max-w-[1240px] px-6 py-12 sm:px-10">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-6">
+          <p className="display max-w-[20ch] text-[1.375rem] leading-snug">{siteConfig.premise}</p>
+
+          <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2">
+            {siteConfig.nav.map((item) => (
+              <a key={item.href} href={item.href} className="label text-fg-muted hover:text-fg">
+                <span className="link-rule">{item.label}</span>
+              </a>
+            ))}
+          </nav>
         </div>
 
-        <nav aria-label="Footer" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-          {siteConfig.nav.map((item) => (
-            <a key={item.href} href={item.href} className="text-muted transition-colors hover:text-foreground">
-              {item.label}
-            </a>
-          ))}
-        </nav>
-
-        <SocialLinks />
-      </div>
-      <div className="mx-auto max-w-6xl px-5 pb-8 font-mono text-xs text-muted-dim sm:px-8">
-        © {new Date().getFullYear()} {siteConfig.name}
+        <div className="mt-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4 border-t border-rule pt-6">
+          <FooterNote />
+          <p className="label text-fg-faint">
+            © {new Date().getFullYear()} {siteConfig.name} · {siteConfig.location}
+          </p>
+        </div>
       </div>
     </footer>
   );

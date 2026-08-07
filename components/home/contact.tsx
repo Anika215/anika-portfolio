@@ -1,73 +1,60 @@
-import { Mail, ArrowUpRight, FileDown } from "lucide-react";
-import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
 import { siteConfig } from "@/site.config";
+import { GithubIcon, LinkedinIcon } from "@/components/icons/brand-icons";
 
 export function Contact() {
+  const { contact } = siteConfig;
+
   return (
-    <section id="contact" className="scroll-mt-20 border-t border-border">
-      <div className="mx-auto max-w-6xl px-5 py-20 sm:px-8 sm:py-28">
-        <div className="relative overflow-hidden rounded-[2rem] border border-border bg-surface px-6 py-16 text-center sm:px-14">
-          <div className="pointer-events-none absolute inset-0 bg-grid opacity-60" aria-hidden="true" />
-          <div
+    <section id="contact" className="scroll-mt-20">
+      <div className="mx-auto max-w-[1240px] px-6 py-24 sm:px-10 sm:py-32">
+        <h2 className="display max-w-[13ch] text-[3rem] leading-[0.98] sm:text-[5rem]">
+          {contact.heading}
+        </h2>
+
+        <p className="prose-measure mt-8 text-[1.0625rem] text-fg-muted">{contact.body}</p>
+
+        {/* The email is the primary object — oversized, not a button */}
+        <a
+          href={siteConfig.social.email}
+          className="group mt-12 inline-block max-w-full break-words align-top text-[1.5rem] leading-tight text-fg sm:text-[2.25rem]"
+        >
+          <span className="link-rule display">{siteConfig.email}</span>
+          <span
             aria-hidden="true"
-            className="pointer-events-none absolute -top-32 left-1/2 size-[28rem] -translate-x-1/2 rounded-full opacity-25 blur-[100px]"
-            style={{ background: "var(--color-brand)" }}
-          />
+            className="ml-3 inline-block transition-transform duration-300 group-hover:translate-x-1.5"
+          >
+            →
+          </span>
+        </a>
 
-          <div className="relative mx-auto max-w-2xl">
-            <p className="font-mono text-xs uppercase tracking-[0.18em] text-brand-bright">Contact</p>
-            <h2 className="mt-5 text-balance text-4xl leading-[1.1] sm:text-5xl">
-              Let&rsquo;s build something{" "}
-              <span className="text-gradient">worth shipping</span>
-            </h2>
-            <p className="mt-5 text-lg leading-relaxed text-muted">
-              Working on an AI product, an agentic system, or payments infrastructure? I&rsquo;d love to
-              hear about it.
-            </p>
-
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-3">
-              <a
-                href={siteConfig.social.email}
-                className="inline-flex items-center gap-2 rounded-full bg-brand px-6 py-3.5 text-sm font-semibold text-brand-foreground transition-all hover:bg-brand-bright glow-brand"
-              >
-                <Mail className="size-4" aria-hidden="true" />
-                {siteConfig.email}
-              </a>
-              {siteConfig.resumeAvailable && (
-                <a
-                  href={siteConfig.resumePath}
-                  download
-                  className="inline-flex items-center gap-2 rounded-full border border-border-bright bg-background-alt px-6 py-3.5 text-sm font-semibold text-foreground transition-colors hover:border-brand"
-                >
-                  <FileDown className="size-4" aria-hidden="true" />
-                  Download resume
-                </a>
-              )}
-            </div>
-
-            <div className="mt-8 flex flex-wrap items-center justify-center gap-6">
-              <a
-                href={siteConfig.social.linkedin}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
-              >
-                <LinkedinIcon className="size-4" aria-hidden="true" />
-                LinkedIn
-                <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-              </a>
-              <a
-                href={siteConfig.social.github}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="group inline-flex items-center gap-2 text-sm font-medium text-muted transition-colors hover:text-foreground"
-              >
-                <GithubIcon className="size-4" aria-hidden="true" />
-                GitHub
-                <ArrowUpRight className="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" aria-hidden="true" />
-              </a>
-            </div>
-          </div>
+        <div className="mt-14 flex flex-wrap items-center gap-x-8 gap-y-4 border-t border-rule pt-8">
+          <a
+            href={siteConfig.social.linkedin}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2.5 text-[0.9375rem] text-fg-muted transition-colors hover:text-fg"
+          >
+            <LinkedinIcon className="size-4" aria-hidden="true" />
+            <span className="link-rule">LinkedIn</span>
+          </a>
+          <a
+            href={siteConfig.social.github}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex items-center gap-2.5 text-[0.9375rem] text-fg-muted transition-colors hover:text-fg"
+          >
+            <GithubIcon className="size-4" aria-hidden="true" />
+            <span className="link-rule">GitHub</span>
+          </a>
+          {siteConfig.resumeAvailable && (
+            <a
+              href={siteConfig.resumePath}
+              download
+              className="text-[0.9375rem] text-fg-muted transition-colors hover:text-fg"
+            >
+              <span className="link-rule">Resume (PDF)</span>
+            </a>
+          )}
         </div>
       </div>
     </section>

@@ -1,18 +1,20 @@
-import { Hero } from "@/components/home/hero";
+import { Intro } from "@/components/home/intro";
+import { SelectedWork } from "@/components/home/selected-work";
+import { Lab } from "@/components/home/lab";
+import { Signal } from "@/components/home/signal";
+import { Thinking } from "@/components/home/thinking";
 import { About } from "@/components/home/about";
-import { Experience } from "@/components/home/experience";
-import { Projects } from "@/components/home/projects";
-import { Skills } from "@/components/home/skills";
 import { Contact } from "@/components/home/contact";
 
 export default function Home() {
   return (
     <div id="top">
-      <Hero />
+      <Intro />
+      <SelectedWork />
+      <Lab />
+      <Signal />
+      <Thinking />
       <About />
-      <Experience />
-      <Projects />
-      <Skills />
       <Contact />
     </div>
   );

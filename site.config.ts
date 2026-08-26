@@ -27,7 +27,6 @@ export const siteConfig = {
   nav: [
     { label: "Work", href: "#work" },
     { label: "Lab", href: "#lab" },
-    { label: "Signal", href: "#signal" },
     { label: "Thinking", href: "#thinking" },
     { label: "About", href: "#about" },
   ],
@@ -118,7 +117,7 @@ export const siteConfig = {
         result: "Caught 88% of truncated axes. Caught 31% of cherry-picked ranges.",
         status: "mostly confirmed",
         discipline: "data",
-        span: "wide",
+        span: "normal",
       },
       {
         n: "02",
@@ -148,49 +147,39 @@ export const siteConfig = {
         result: "In progress — shipping when it can cite every claim it makes.",
         status: "in progress",
         discipline: "personal",
+        span: "normal",
+      },
+      {
+        n: "05",
+        question: "Do \u201cAI\u201d job postings actually require AI skills?",
+        hypothesis: "\u201cAI\u201d is doing positioning work in the title, not requirement work in the body.",
+        tried:
+          "Pulled 2,400 postings with \u201cAI\u201d in the title across 6 job families, then hand-coded every requirements section for concrete, named AI skills.",
+        result: "Only 34% named a single concrete AI skill in their requirements.",
+        status: "confirmed",
+        discipline: "data",
         span: "wide",
+        // The only experiment with a chart. Its presence is what widens the
+        // card and splits it into two columns — see components/home/lab.tsx.
+        unexpected:
+          "Product roles were the worst offenders \u2014 and the ones that did name a skill overwhelmingly named prompt writing, not evaluation.",
+        dataset: "2,400 postings \u00b7 6 job families \u00b7 Jan\u2013Jun 2026",
+        method: "Keyword match on title \u00b7 manual coding of requirements",
+        chart: {
+          caption: "Share of \u201cAI\u201d postings naming a concrete AI skill, by job family",
+          unit: "%",
+          average: 34,
+          averageLabel: "34% average",
+          bars: [
+            { label: "Research", value: 81 },
+            { label: "Engineering", value: 64 },
+            { label: "Data", value: 47 },
+            { label: "Design", value: 29 },
+            { label: "Product", value: 22 },
+            { label: "Marketing", value: 14 },
+          ],
+        },
       },
-    ],
-  },
-
-  /* ------------------------------------------------------------------ */
-  /* The Weekly Signal — an editorial publication inside the portfolio   */
-  /* WORKING COPY: replace with a real investigation.                    */
-  /* ------------------------------------------------------------------ */
-  signal: {
-    title: "The Weekly Signal",
-    tagline: "One dataset. One question. Every week.",
-    latest: {
-      issue: "04",
-      date: "August 3, 2026",
-      readingTime: "6 min",
-      question: "Do “AI” job postings actually require AI skills?",
-      standfirst:
-        "Every listing wants an AI-native operator. I pulled 2,400 postings that say so in the title and read what they actually ask for in the requirements.",
-      dataset: "2,400 postings · 6 job families · Jan–Jun 2026",
-      finding:
-        "Only 34% of postings with “AI” in the title list a single concrete AI skill in their requirements.",
-      unexpected:
-        "Product roles were the worst offenders — and the ones that did name a skill overwhelmingly named prompt writing, not evaluation.",
-      // Hand-rolled SVG chart reads this directly.
-      chart: {
-        caption: "Share of “AI” postings naming a concrete AI skill, by job family",
-        unit: "%",
-        bars: [
-          { label: "Research", value: 81 },
-          { label: "Engineering", value: 64 },
-          { label: "Data", value: 47 },
-          { label: "Design", value: 29 },
-          { label: "Product", value: 22 },
-          { label: "Marketing", value: 14 },
-        ],
-      },
-    },
-    // Previous issues, shown as an editorial index line.
-    archive: [
-      { issue: "03", question: "Which open datasets get cited but never checked?", date: "Jul 27, 2026" },
-      { issue: "02", question: "How stale is the average “real-time” dashboard?", date: "Jul 20, 2026" },
-      { issue: "01", question: "What does a support ticket cost before anyone reads it?", date: "Jul 13, 2026" },
     ],
   },
 
@@ -274,13 +263,14 @@ export type SiteConfig = typeof siteConfig;
 
 /**
  * Semantic accents. Colour marks a *kind* of thing, never decorates.
- * Every value is contrast-safe on --paper down to mono-label size.
+ * `color` is contrast-safe on --paper, `onDark` on --ink; the Lab is the
+ * only section that needs the second one.
  */
 export const DISCIPLINE = {
-  ai: { label: "AI", color: "var(--color-ai)", tint: "var(--color-ai-tint)" },
-  data: { label: "Data", color: "var(--color-data)", tint: "var(--color-data-tint)" },
-  exp: { label: "Experiment", color: "var(--color-exp)", tint: "var(--color-exp-tint)" },
-  personal: { label: "Personal", color: "var(--color-personal)", tint: "var(--color-personal-tint)" },
+  ai: { label: "AI", color: "var(--color-ai)", onDark: "var(--color-ai-on-dark)", tint: "var(--color-ai-tint)" },
+  data: { label: "Data", color: "var(--color-data)", onDark: "var(--color-data-on-dark)", tint: "var(--color-data-tint)" },
+  exp: { label: "Experiment", color: "var(--color-exp)", onDark: "var(--color-exp-on-dark)", tint: "var(--color-exp-tint)" },
+  personal: { label: "Personal", color: "var(--color-personal)", onDark: "var(--color-personal-on-dark)", tint: "var(--color-personal-tint)" },
 } as const;
 
 export type DisciplineKey = keyof typeof DISCIPLINE;

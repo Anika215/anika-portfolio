@@ -5,13 +5,14 @@ import { motion, useReducedMotion } from "framer-motion";
 type Bar = { label: string; value: number };
 
 /**
- * Hand-rolled bar chart for The Weekly Signal — no charting dependency.
+ * Hand-rolled bar chart for the featured investigation — no charting
+ * dependency.
  * Bars are decorative; the label and value are real text, so the figure is
  * readable by assistive tech without any ARIA scaffolding.
  *
  * Sized for the inverted (ink) panel.
  */
-export function SignalChart({
+export function BarFigure({
   bars,
   unit = "%",
   caption,

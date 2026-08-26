@@ -8,7 +8,7 @@ semantically rather than decoratively. Next.js 16 (App Router), TypeScript, Tail
 ## Editing content
 
 **`site.config.ts` is the whole site.** Every section reads from it — hero copy, projects, lab
-experiments, the Signal issue and its chart data, principles, about, contact. Copy marked
+experiments, the charted investigation, principles, about, contact. Copy marked
 `WORKING COPY` is written to be structurally correct and believable; replace the words, keep the shape.
 
 | I want to change… | Edit |
@@ -16,7 +16,7 @@ experiments, the Signal issue and its chart data, principles, about, contact. Co
 | The headline / intro | `hero` |
 | The three projects | `projects[]` — `problem`, `built`, `contribution`, `outcome` |
 | Lab experiments | `lab.experiments[]` — set `span: "wide"` to make one take two columns |
-| The Signal issue + chart | `signal.latest` — `chart.bars` drives the visualization directly |
+| The charted investigation | `lab.experiments[]` — the entry with a `chart` key; `chart.bars` drives the visualization directly |
 | Principles | `principles[]` |
 | Photo / resume | `photoAvailable`, `resumeAvailable` |
 
@@ -25,10 +25,11 @@ experiments, the Signal issue and its chart data, principles, about, contact. Co
 Tokens live once in `app/globals.css` under `:root`, mapped through Tailwind's `@theme`.
 
 - **Canvas** — warm paper (`--paper`), deep ink type. One inverted surface (`--ink`) is reserved for
-  The Weekly Signal so the data moment reads as a real change in energy. Don't invert other sections.
+  the Lab, so the experiments read as a real change in energy. Don't invert other sections.
 - **Semantic accents** — `--ai` violet, `--data` rust, `--exp` green, `--personal` blue. Colour marks a
   *kind* of thing; it never decorates a whole section. All four are contrast-safe on paper down to
-  mono-label size. Consumed via the `DISCIPLINE` map in `site.config.ts`.
+  mono-label size. Each has an `--*-on-dark` twin for the Lab — the paper values fail contrast on ink,
+  so there is no automatic swap; use `DISCIPLINE[k].onDark` there and `.color` everywhere else.
 - **Three type voices** — Instrument Serif (`.display`, oversized, italic for emphasis), Instrument
   Sans (reading), JetBrains Mono (`.label` — issue numbers, metadata, status).
 - **Composition over components** — sections are art-directed individually. Hairlines and whitespace do
@@ -41,7 +42,7 @@ Deliberately few interactions, all reduced-motion safe:
 - The scribble under "messy" resolves into a clean rule on load, re-tangles on hover
   (`components/ui/scribble-underline.tsx`) — the site's signature moment
 - Project figures animate on row hover (`components/ui/project-figure.tsx`)
-- Signal chart bars draw in on scroll
+- Chart bars in the Lab draw in on scroll
 - "Surprise me" picks a random experiment, scrolls and highlights it
 - A footnote in the footer cycles through asides
 
@@ -68,8 +69,8 @@ canonical URL, and OG tags are correct. Enable **Analytics** in project settings
 
 ## Not yet built
 
-- **Detail pages.** Lab experiments and Signal issues are homepage sections only; there is no
-  `/lab/[slug]` or `/weekly/[slug]` routing. Adding "beautifully designed data journalism" report
-  pages means reintroducing a content layer (MDX + frontmatter validation).
-- **Ask my portfolio.** Scoped on the homepage as EXP 04, not implemented.
+- **Detail pages.** Lab experiments are homepage sections only; there is no `/lab/[slug]` routing.
+  Adding "beautifully designed data journalism" report pages means reintroducing a content layer
+  (MDX + frontmatter validation).
+- **Ask my portfolio.** Scoped in the Lab as EXP 04, not implemented.
 - **Project links.** `projects[].href` is empty; the rows aren't clickable yet.

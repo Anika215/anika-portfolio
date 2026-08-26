@@ -6,8 +6,8 @@
 /* A calm, warm paper canvas with deep ink type. Saturated color is        */
 /* semantic and rationed — it marks a *kind* of thing (AI, data,           */
 /* experiment, personal), never decorates a whole section. The one         */
-/* inverted surface (--ink) is reserved for The Weekly Signal so the data  */
-/* moment reads as a genuine change in energy.                             */
+/* inverted surface (--ink) is reserved for the Lab — the room where the   */
+/* experiments happen — so it reads as a real change in energy.            */
 /* ---------------------------------------------------------------------- */
 
 :root {
@@ -39,6 +39,14 @@
   --exp: #17663f;
   --personal: #24509e;
 
+  /* The same four accents, re-tuned for the inverted (ink) surface. The
+     paper values sit at 4.5:1 on --paper and fail on --ink; these clear
+     6.5:1 on --ink. Pair them by hand — there is no automatic swap. */
+  --ai-on-dark: #a78bfa;
+  --data-on-dark: #ef9a5c;
+  --exp-on-dark: #5ec98d;
+  --personal-on-dark: #7fa9ee;
+
   /* Tints for fills behind accent marks */
   --ai-tint: #ece6fb;
   --data-tint: #fae8dc;
@@ -67,6 +75,11 @@
   --color-data: var(--data);
   --color-exp: var(--exp);
   --color-personal: var(--personal);
+
+  --color-ai-on-dark: var(--ai-on-dark);
+  --color-data-on-dark: var(--data-on-dark);
+  --color-exp-on-dark: var(--exp-on-dark);
+  --color-personal-on-dark: var(--personal-on-dark);
 
   --color-ai-tint: var(--ai-tint);
   --color-data-tint: var(--data-tint);

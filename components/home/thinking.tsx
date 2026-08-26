@@ -3,8 +3,8 @@ import { SectionMarker } from "@/components/ui/section-marker";
 import { Reveal } from "@/components/ui/motion-safe";
 
 /**
- * The quietest section on the page by design — after the inverted Signal
- * spread, this is meant to feel like exhaling. Oversized type, almost no
+ * The quietest section on the page by design — after the inverted Lab,
+ * this is meant to feel like exhaling. Oversized type, almost no
  * supporting copy, a lot of air.
  */
 export function Thinking() {

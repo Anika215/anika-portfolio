@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ArrowUpRight, Lock } from "lucide-react";
+import { ArrowUpRight, Lock, Play } from "lucide-react";
 import {
   siteConfig,
   DISCIPLINE,
@@ -8,6 +8,7 @@ import {
 } from "@/site.config";
 import { SectionMarker } from "@/components/ui/section-marker";
 import { ProjectFigure } from "@/components/ui/project-figure";
+import { LoopVideo } from "@/components/ui/loop-video";
 
 type Build = (typeof siteConfig.builds)[number];
 
@@ -108,7 +109,21 @@ function Tile({
           {build.summary}
         </p>
 
-        <div className={featured ? "pt-5" : "mt-auto pt-5"}>
+        <div
+          className={`flex flex-wrap items-center gap-x-6 gap-y-3 ${featured ? "pt-5" : "mt-auto pt-5"}`}
+        >
+          {build.media?.fullSrc && (
+            <a
+              href={build.media.fullSrc}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="label inline-flex items-center gap-1.5 text-ink-on-dark/75 underline-offset-4 transition-colors hover:text-ink-on-dark hover:underline"
+            >
+              <Play aria-hidden="true" className="size-3" />
+              {build.media.fullLabel ?? "Watch the full demo"}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
           {build.href ? (
             <a
               href={build.href}
@@ -162,17 +177,13 @@ function TileMedia({
   if (media.type === "video") {
     return (
       <div className={frame}>
-        <video
+        <LoopVideo
           src={media.src}
           poster={media.poster}
-          aria-label={media.alt}
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="metadata"
+          label={media.alt}
           className="size-full object-cover object-top"
         />
+        <Badge text={media.badge} />
       </div>
     );
   }
@@ -188,8 +199,19 @@ function TileMedia({
             ? "(max-width: 1024px) 100vw, 800px"
             : "(max-width: 640px) 100vw, 400px"
         }
-        className="object-cover object-top"
+        className="object-cover"
+        style={{ objectPosition: media.position ?? "center top" }}
       />
+      <Badge text={media.badge} />
     </div>
+  );
+}
+
+function Badge({ text }: { text?: string }) {
+  if (!text) return null;
+  return (
+    <span className="label pointer-events-none absolute left-3 top-3 bg-ink/80 px-2 py-1 text-ink-on-dark/85 backdrop-blur-sm">
+      {text}
+    </span>
   );
 }

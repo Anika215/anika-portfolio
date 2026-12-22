@@ -16,7 +16,8 @@ contact. Keep it short: detail belongs in the resume, not on the page.
 | The label above the headline | `byline`, `focus` |
 | The headline / intro | `hero` |
 | The builds grid | `builds[]` — the first is featured (full-width). Keep four so the grid stays full |
-| A build’s picture | `builds[].media` — `{ type: "image" \| "video", src, alt }`, files in `public/work/`. Without it the tile shows an abstract figure |
+| A build’s picture | `builds[].media` — `{ type: "image" \| "video", src, alt }` plus optional `poster`, `position` (crop), `badge` (e.g. "Demo data") and `fullSrc` (longer video). Files live in `public/work/`. Without media the tile shows an abstract figure. Videos loop muted and don’t autoplay under reduced motion (`components/ui/loop-video.tsx`) |
+| Experience logos | `experience[].logo` — a path in `public/logos/`, or `"professor"` for an icon |
 | Experience | `experience[]` — one outcome per `line` |
 | Photo / resume | `photoAvailable`, `resumeAvailable` |
 
@@ -67,6 +68,4 @@ canonical URL, and OG tags are correct. Enable **Analytics** in project settings
 
 ## Not yet built
 
-- **Real media for the builds.** Every `builds[].media` is `null`, so tiles show abstract figures.
-  Add a screenshot or a short muted loop per build.
 - **Detail pages.** Builds are homepage tiles only; there is no `/built/[slug]` routing.

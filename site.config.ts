@@ -13,7 +13,7 @@ export const siteConfig = {
   byline: "Software engineer turned PM",
   // What kind of PM, for a recruiter matching to a role. Says the field, not that I’m looking.
   focus: "AI products · Physical AI",
-  location: "Santa Clara, CA",
+  location: "San Francisco Bay Area",
   email: "anika.yadav.work@gmail.com",
 
   social: {
@@ -65,7 +65,15 @@ export const siteConfig = {
         "Replaced an 18-tab spreadsheet with one live brief per account. LLM agents read Slack, email, meetings, news and job postings every weekday, flag what changed, and recommend the next-best move for sales across 90+ accounts.",
       href: "",
       discipline: "data",
-      media: null as Media | null,
+      media: {
+        type: "video",
+        src: "/work/account-intelligence-loop.mp4",
+        poster: "/work/account-intelligence-poster.jpg",
+        alt: "Demo of the Account Intelligence Platform with sample data: the pipeline list, the board by stage, a company brief with its open action, and the news feed being triaged.",
+        badge: "Demo data",
+        fullSrc: "/work/account-intelligence-demo.mp4",
+        fullLabel: "Watch the full demo · 31s",
+      } as Media | null,
     },
     {
       name: "Share Redactor",
@@ -75,7 +83,12 @@ export const siteConfig = {
         "An on-device AI tool that hides names, amounts and keys while you share your screen. Gemini Nano decides what’s private on each page, so no page text leaves the laptop.",
       href: "https://github.com/Anika215/screen-share-redactor",
       discipline: "ai",
-      media: null as Media | null,
+      media: {
+        type: "image",
+        src: "/work/share-redactor.jpg",
+        alt: "GitHub’s SSH keys settings page with Share Redactor on: the account name, key names and key fingerprints are blacked out, while the page layout stays readable.",
+        position: "70% center",
+      } as Media | null,
     },
     {
       name: "Simple Gantt",
@@ -84,16 +97,27 @@ export const siteConfig = {
       summary: "A timeline tool with no onboarding. Phases, milestones and status, synced live for anyone with the link.",
       href: "https://github.com/Anika215/Simple-Gantt",
       discipline: "personal",
-      media: null as Media | null,
+      media: {
+        type: "image",
+        src: "/work/simple-gantt.webp",
+        alt: "Simple Gantt showing a sample project timeline: three color-coded phases, a kickoff milestone, tasks across March to May, and subtasks with checkboxes.",
+        position: "center top",
+      } as Media | null,
     },
     {
-      name: "Zero-Shot Image Classifier",
-      tag: "Transformers.js · WebGPU",
+      name: "Second Brain",
+      tag: "RAG · knowledge graph",
       year: "2026",
-      summary: "CLIP and ViT running in a browser tab. After the first load, it classifies images with Wi-Fi off.",
-      href: "https://github.com/Anika215/zero-shot-image-classifier",
+      summary:
+        "Teams curate shared knowledge pools, and each person adds their own mail, calendar and notes on top. A question only reaches the pools that person’s role can see. I run my own personal brains the same way.",
+      href: "",
       discipline: "exp",
-      media: null as Media | null,
+      media: {
+        type: "image",
+        src: "/work/second-brain-graph.svg",
+        alt: "Knowledge graph diagram: one person at the center, connected to their own mail, calendar and notes, and to the shared knowledge pools their role can reach, such as Product, Sales and Engineering. Pools outside the role are shown dimmed and unconnected.",
+        position: "center",
+      } as Media | null,
     },
   ],
 
@@ -103,6 +127,7 @@ export const siteConfig = {
   experience: [
     {
       company: "Velaura AI",
+      logo: "/logos/velaura.png",
       role: "Technical Product Manager",
   // Shown above the headline. Identity first; the current job comes in the intro.
   byline: "Software engineer turned PM",
@@ -113,18 +138,21 @@ export const siteConfig = {
     },
     {
       company: "Prof Assist",
+      logo: "professor",
       role: "AI/ML Product Manager",
       period: "2024",
       line: "AI grading assistant: CSAT 3.2 → 4.5, grading time down 70%, adopted by 10+ professors.",
     },
     {
       company: "Expedia Group",
+      logo: "/logos/expedia-group.svg",
       role: "Software Development Engineer 2",
       period: "2021–23",
       line: "Closed capability gaps across Expedia, Hotels.com and Vrbo, contributing to $325M in savings.",
     },
     {
       company: "Times Internet",
+      logo: "/logos/times-internet.png",
       role: "Software Development Engineer",
       period: "2019–21",
       line: "Built a TensorFlow computer-vision pipeline over 11M+ images.",
@@ -149,7 +177,19 @@ export const siteConfig = {
   },
 } as const;
 
-export type Media = { type: "image" | "video"; src: string; alt: string; poster?: string };
+export type Media = {
+  type: "image" | "video";
+  src: string;
+  alt: string;
+  poster?: string;
+  // CSS object-position for the crop inside the 16:9 frame (default "center top").
+  position?: string;
+  // Small chip over the media, e.g. "Demo data", so nobody mistakes it for real records.
+  badge?: string;
+  // Longer version, linked from the tile ("Watch the full demo").
+  fullSrc?: string;
+  fullLabel?: string;
+};
 
 export type SiteConfig = typeof siteConfig;
 

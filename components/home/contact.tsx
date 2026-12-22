@@ -6,7 +6,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="scroll-mt-20">
-      <div className="mx-auto max-w-[1240px] px-6 py-24 sm:px-10 sm:py-32">
+      <div className="mx-auto max-w-[1240px] px-6 py-20 sm:px-10 sm:py-24">
         <h2 className="display max-w-[13ch] text-[3rem] leading-[0.98] sm:text-[5rem]">
           {contact.heading}
         </h2>

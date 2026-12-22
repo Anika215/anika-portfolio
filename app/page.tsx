@@ -1,18 +1,14 @@
 import { Intro } from "@/components/home/intro";
-import { SelectedWork } from "@/components/home/selected-work";
-import { Lab } from "@/components/home/lab";
-import { Thinking } from "@/components/home/thinking";
-import { About } from "@/components/home/about";
+import { Built } from "@/components/home/built";
+import { Experience } from "@/components/home/experience";
 import { Contact } from "@/components/home/contact";
 
 export default function Home() {
   return (
     <div id="top">
       <Intro />
-      <SelectedWork />
-      <Lab />
-      <Thinking />
-      <About />
+      <Built />
+      <Experience />
       <Contact />
     </div>
   );

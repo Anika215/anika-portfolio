@@ -1,5 +1,4 @@
 import { siteConfig } from "@/site.config";
-import { FooterNote } from "./footer-note";
 
 export function Footer() {
   return (
@@ -18,7 +17,6 @@ export function Footer() {
         </div>
 
         <div className="mt-12 flex flex-wrap items-baseline justify-between gap-x-8 gap-y-4 border-t border-rule pt-6">
-          <FooterNote />
           <p className="label text-fg-faint">
             © {new Date().getFullYear()} {siteConfig.name} · {siteConfig.location}
           </p>

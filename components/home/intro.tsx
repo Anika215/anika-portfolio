@@ -20,19 +20,17 @@ export function Intro() {
 
   return (
     <section className="relative border-b border-rule">
-      <div className="mx-auto max-w-[1240px] px-6 pb-20 pt-16 sm:px-10 sm:pb-28 sm:pt-24">
+      <div className="mx-auto max-w-[1240px] px-6 pb-16 pt-12 sm:px-10 sm:pb-20 sm:pt-16">
         {/* Standing head — mono metadata, magazine masthead energy */}
         <motion.div
           {...rise(0)}
           className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-rule pb-5"
         >
-          <span className="label text-fg-muted">{siteConfig.role}</span>
+          <span className="label text-fg-muted">{siteConfig.byline}</span>
+          <span aria-hidden="true" className="label text-fg-faint">/</span>
+          <span className="label text-fg-muted">{siteConfig.focus}</span>
           <span aria-hidden="true" className="label text-fg-faint">/</span>
           <span className="label text-fg-muted">{siteConfig.location}</span>
-          <span aria-hidden="true" className="label text-fg-faint">/</span>
-          <span className="label" style={{ color: "var(--color-exp)" }}>
-            Open to new work
-          </span>
         </motion.div>
 
         <div className="grid gap-x-16 gap-y-12 pt-12 lg:grid-cols-[1.55fr_1fr] lg:items-end">
@@ -58,10 +56,10 @@ export function Intro() {
 
             <motion.div {...rise(0.22)} className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3">
               <a
-                href="#work"
+                href="#built"
                 className="group inline-flex items-baseline gap-2 text-[0.9375rem] font-medium text-fg"
               >
-                <span className="link-rule">Selected work</span>
+                <span className="link-rule">See what I’ve built</span>
                 <span
                   aria-hidden="true"
                   className="transition-transform duration-300 group-hover:translate-x-1"
@@ -70,10 +68,10 @@ export function Intro() {
                 </span>
               </a>
               <a
-                href="#lab"
+                href="#experience"
                 className="group inline-flex items-baseline gap-2 text-[0.9375rem] font-medium text-fg-muted transition-colors hover:text-fg"
               >
-                <span className="link-rule">The lab</span>
+                <span className="link-rule">Experience</span>
                 <span
                   aria-hidden="true"
                   className="transition-transform duration-300 group-hover:translate-x-1"
@@ -85,7 +83,7 @@ export function Intro() {
           </div>
 
           {/* Portrait as an editorial inset with a caption, not a hero object */}
-          <motion.figure {...rise(0.3)} className="relative max-w-[340px] lg:justify-self-end">
+          <motion.figure {...rise(0.3)} className="relative max-w-[280px] lg:justify-self-end">
             <div className="relative aspect-[4/5] w-full overflow-hidden bg-paper-warm">
               {siteConfig.photoAvailable ? (
                 <Image
@@ -93,7 +91,7 @@ export function Intro() {
                   alt={`${siteConfig.name}, portrait`}
                   fill
                   priority
-                  sizes="(max-width: 1024px) 80vw, 340px"
+                  sizes="(max-width: 1024px) 80vw, 280px"
                   className="object-cover object-[62%_center]"
                 />
               ) : (
